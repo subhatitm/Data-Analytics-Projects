@@ -50,3 +50,9 @@ Import `scorecard.csv` with **Data → From Text/CSV**. Keep `month` as text (YY
 ## Interview walkthrough
 
 Explain the join grain, then compare São Paulo with Rio using the table above. Show how switching from late count to late rate changes the priority list, and why tiny groups need a volume check. Finish by distinguishing an observed association from a proposed operational test. The project does not establish employer results or realized savings.
+
+## Additional operations analysis
+
+[Python study](operations_study.py) · [Computed metrics](operations-results.json) · [July daily forecast comparison](july-forecasts.csv)
+
+Install pandas, numpy, matplotlib, scipy and scikit-learn. Extract the orders, customers and order items CSV files from Olist into the same folder. Run `python logistics/operations_study.py path/to/extracted/data results` to regenerate the distribution, freight and timing analysis, charts, and the rolling one-day demand forecast. The forecast counts all incoming purchases, including subsequently cancelled orders. Delivery reliability uses only the separately documented eligible delivered cohort.
