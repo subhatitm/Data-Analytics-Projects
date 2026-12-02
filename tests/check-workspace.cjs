@@ -21,6 +21,10 @@ function setup(saved=null){
   vm.runInContext(fs.readFileSync(directory+'data.js','utf8'),context);
   vm.runInContext(fs.readFileSync(directory+'data-sources.js','utf8'),context);
   vm.runInContext(fs.readFileSync(directory+'data-directory.js','utf8'),context);
+  vm.runInContext(fs.readFileSync(directory+'career-paths.js','utf8'),context);
+  vm.runInContext(fs.readFileSync(directory+'career-explorer.js','utf8'),context);
+  vm.runInContext(fs.readFileSync(directory+'credentials.js','utf8'),context);
+  vm.runInContext(fs.readFileSync(directory+'credential-directory.js','utf8'),context);
   vm.runInContext(fs.readFileSync(directory+'app.js','utf8'),context);
   const run=code=>vm.runInContext(code,context);
   function form(data,checks={}){const controls=Object.fromEntries(Object.keys(data).map(k=>[k,{value:String(data[k]??''),focus(){}}]));Object.entries(checks).forEach(([k,v])=>controls[k]={checked:v,focus(){}});const f={data,elements:controls,checkValidity(){return true},reportValidity(){return true}};elements.set('#record-form',f);context.testForm=f;return f}
@@ -32,6 +36,21 @@ for(const name of ['dashboard','learning','resources','dataSources','projects','
 }
 check(run('totalDone()')===0,'No invented completed learning');
 check(run('state.applications.length')===0,'No invented applications');
+check(run("state.profile.role === '' && state.profile.degree === '' && state.skills.excel === 'Learning'"),'New users start with a neutral background and no assumed experience');
+check(run("careerPaths.length === 14 && new Set(careerPaths.map(path => path.id)).size === 14"),'All career paths have stable, distinct identifiers');
+check(run("careerPaths.every(path => path.steps.length === 3 && path.project.deliverables.length >= 3 && credentials.entries.some(entry => entry.topic === path.topic))"),'Every career path has steps, deliverables, and a working credential topic');
+check(run("careerPaths.some(path => path.title === 'Finance') && careerPaths.some(path => path.id === 'travel') && careerPaths.some(path => path.id === 'operations')"),'Finance, travel, and operations are selectable paths');
+check(run("credentials.entries.length > 40 && new Set(credentials.entries.map(entry => entry.url)).size === credentials.entries.length"),'More than 40 unique provider credential destinations');
+check(run("credentials.entries.every(entry => new URL(entry.url).protocol === 'https:' && new URL(entry.evidenceUrl).protocol === 'https:' && credentialTypes[entry.type])"),'Every credential has a supported type and HTTPS provider and award links');
+run("setCredentialView({query:'SQL', topic:'SQL', provider:'HackerRank', type:'Certificate'})");
+check(run("findCredentials().length === 3 && findCredentials().every(entry => entry.provider === 'HackerRank')"),'Credential text, topic, issuer, and award filters combine');
+run("setCredentialView({query:'nonexistent credential query'})");
+check(run("resources().includes('No matching credentials')"),'Credential filters show a helpful empty result');
+run("setCredentialView()");
+check(run("validateBackup({...defaults(), profile: {...defaults().profile, target:'finance'}}).profile.target === 'finance'"),'New career focus survives backup import');
+check(run("validateBackup({...defaults(), profile: {...defaults().profile, target:'govt-contract'}}).profile.target === 'govt-contract'"),'Existing role focus survives backup import');
+run("openCareerProject('finance')");
+check(element('#modal-content').innerHTML.includes('Explain a missed monthly budget'),'Career portfolio brief opens with an editable project draft');
 check(run('btn("Cancel","close")').includes('type="button"'),'Helper buttons never submit forms');
 for(const call of ['openLog()','openProject("operations-kpi")','openLead()','openApplication()','openCertificate()','openProfile()','openTemplate("readme")','openBackup()']){
   run(call);check(element('#modal-content').innerHTML.includes('modal-title'),call+' opens labelled modal');

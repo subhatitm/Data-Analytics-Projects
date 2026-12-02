@@ -1,22 +1,24 @@
 # Analyst Path — Data Analytics Career Workspace
 
-A practical workspace for a BA graduate and Operations Supervisor who uses Excel daily and is learning SQL and Power BI. Plan learning, build honest evidence, compare roles and track genuine applications using free resources.
+Analyst Path is a workspace for learners exploring data analytics across industries. Compare roles, find free credentials, build portfolio projects and track your learning and applications.
+
+[Open Analyst Path](https://datanalytics.plumdell256.chatgpt.site/) · [GitHub Pages mirror](https://subhatitm.github.io/Data-Analytics-Projects/)
 
 ## Featured logistics case study
 
-[Open the delivery reliability dashboard](https://subhatitm.github.io/Data-Analytics-Projects/logistics/) · [Read the analysis and reproduce the SQL results](logistics/README.md)
+[Open the delivery reliability dashboard](https://datanalytics.plumdell256.chatgpt.site/logistics/) · [Read the analysis and reproduce the SQL results](logistics/README.md)
 
 An independent analysis of 96,203 delivered Olist orders compares late-delivery volume, risk and severity across Brazilian destinations. Includes an interactive scorecard, data-quality audit and an Excel-ready export.
 
 ## What's included
 
 - 18 guided Excel, SQL and Power BI practice steps with saved completion and self assessment.
-- Curated free learning resources, clear certificate/badge distinctions and an earned credential shelf.
+- A searchable directory of provider-issued free certificates, badges and assessed credentials, with topic, provider and award-type filters and an earned credential shelf.
 - Three suggested independent projects plus custom project briefs, deliverables, status and evidence links.
 - Official opportunity sources and user-added leads with source, eligibility, fee, deadline and verification checks.
 - Application list and board views, status history, follow-ups, notes and CSV export.
 - Dated progress entries, learning time, evidence links and next actions.
-- Comparisons for Data Analyst, Govt MIS/DEO/Computer Operator, Govt Project/Programme Assistant and Govt contractual Operations/MIS.
+- 14 career paths covering general analytics, finance, logistics, operations, travel, healthcare, marketing, retail, product, people, public sector, education, energy and sport. Each path includes KPIs, a learning sequence and a portfolio brief you can save.
 - Reusable CV summary, STAR, weekly review, project README and eligibility templates.
 - Light and Dark themes in the top bar. System follows your device’s appearance by default. Your choice is saved in this browser.
 - JSON backup and restore.
@@ -38,12 +40,12 @@ The workflow checks JavaScript syntax and runs the functional checks before uplo
 
 ## Your records and privacy
 
-GitHub Pages serves the app publicly. Your tracker records remain in `localStorage` in the browser where you enter them; they are not committed to GitHub or sent to an application server. This is a personal browser workspace, not a shared or cloud-synced database. Anyone using the same browser profile and site can access that browser's records.
+Both public addresses serve the same workspace. GitHub Pages deploys from GitHub Actions, and the shorter Sites address is published separately. Your tracker records remain in `localStorage` in the browser where you enter them; they are not committed to GitHub or sent to an application server. This is a personal browser workspace, not a shared or cloud-synced database. Anyone using the same browser profile and site can access that browser's records.
 
-To move existing progress from the original Sites address to GitHub Pages:
+To move existing progress between hosting addresses:
 
 1. At the original address, open **Backup & restore → Export full backup**.
-2. At the GitHub Pages address, open **Backup & restore → Restore a backup** and choose that JSON file.
+2. At the new address, open **Backup & restore → Restore a backup** and choose that JSON file.
 3. Restore replaces records on the destination browser. Export any destination records first if you need them.
 
 Different site origins have separate browser storage. Keep backups somewhere private; do not commit personal backups, applications, confidential employer data or evidence files to this public repository. An evidence link opens its destination; its access permissions depend on that service.
@@ -62,6 +64,10 @@ node --check dist/app.js
 node --check dist/data.js
 node --check dist/data-sources.js
 node --check dist/data-directory.js
+node --check dist/career-paths.js
+node --check dist/career-explorer.js
+node --check dist/credentials.js
+node --check dist/credential-directory.js
 node tests/check-workspace.cjs
 node --test tests/check-theme.cjs
 ```
@@ -79,6 +85,10 @@ dist/
   data.js
   data-sources.js
   data-directory.js
+  career-paths.js
+  career-explorer.js
+  credentials.js
+  credential-directory.js
   app.js
 tests/
   check-theme.cjs
@@ -87,7 +97,7 @@ tests/
   pages.yml
 ```
 
-The original Sites hosting configuration is intentionally excluded from this GitHub Pages copy. The deployed app uses relative asset paths and hash routes so it works under the repository URL.
+The app uses relative asset paths and hash routes, so it can run at the root of a hostname or under the GitHub Pages repository path.
 
 ## Free data directory
 
@@ -98,3 +108,9 @@ The directory covers business/retail, transport/logistics, India/government, eco
 Free means the stated public downloads or stated free plan can be used without paying for data. It does not promise unrestricted licences, unlimited API requests, free cloud computation, or a free copy of every dataset a catalogue links to. No paid-only providers, credit-card trials or automatic API calls are needed. Use public/ungated records; optional premium services are separate. Small CSV/Excel files are the best starting point on a laptop or mobile hotspot.
 
 Directory filters only affect this view. **Use for a project** prepares an editable independent-project brief; it creates a saved project only after you select **Save project brief**. Existing tracker records, storage keys and backups retain their current format. To maintain the catalogue, edit `dist/data-sources.js` and update the specific source's evidence link and checked date.
+
+## Free credentials and industry paths
+
+Open **Free credentials** with `#resources` and **Career paths** with `#roles`. In `dist/credentials.js`, use the direct course or award URL and the provider's official evidence for award availability and pricing. Include the expected completion or assessment requirement when it matters. Keep open-ended offers in the directory and check both the training and the award fee on each review.
+
+Edit `dist/career-paths.js` to maintain the industry guides. Keep existing IDs stable so saved career preferences continue to work. Saving a portfolio brief from a path creates a copy in My projects.
