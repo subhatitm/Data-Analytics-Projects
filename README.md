@@ -2,11 +2,11 @@
 
 Analyst Path is a workspace for learners exploring data analytics across industries. Compare roles, find free credentials, build portfolio projects and track your learning and applications.
 
-[Open Analyst Path](https://datanalytics.plumdell256.chatgpt.site/) · [GitHub Pages mirror](https://subhatitm.github.io/Data-Analytics-Projects/)
+[Open Analyst Path](https://subhatitm.github.io/Data-Analytics-Projects/)
 
 ## Featured logistics case study
 
-[Open the delivery reliability dashboard](https://datanalytics.plumdell256.chatgpt.site/logistics/) · [Read the analysis and reproduce the SQL results](logistics/README.md)
+[Open the delivery reliability dashboard](https://subhatitm.github.io/Data-Analytics-Projects/logistics/) · [Read the analysis and reproduce the SQL results](logistics/README.md)
 
 An independent analysis of 96,203 delivered Olist orders compares late-delivery volume, risk and severity across Brazilian destinations. Includes an interactive scorecard, data-quality audit and an Excel-ready export.
 
@@ -40,7 +40,7 @@ The workflow checks JavaScript syntax and runs the functional checks before uplo
 
 ## Your records and privacy
 
-Both public addresses serve the same workspace. GitHub Pages deploys from GitHub Actions, and the shorter Sites address is published separately. Your tracker records remain in `localStorage` in the browser where you enter them; they are not committed to GitHub or sent to an application server. This is a personal browser workspace, not a shared or cloud-synced database. Anyone using the same browser profile and site can access that browser's records.
+GitHub Pages serves Analyst Path and deploys from GitHub Actions. Your tracker records remain in `localStorage` in the browser where you enter them; they are not committed to GitHub or sent to an application server. This is a personal browser workspace, not a shared or cloud-synced database. Anyone using the same browser profile and site can access that browser's records.
 
 To move existing progress between hosting addresses:
 
