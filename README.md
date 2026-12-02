@@ -48,6 +48,8 @@ To move existing progress between hosting addresses:
 2. At the new address, open **Backup & restore → Restore a backup** and choose that JSON file.
 3. Restore replaces records on the destination browser. Export any destination records first if you need them.
 
+The previous hosted address forwards to GitHub Pages. If your browser has saved progress there, it offers a backup download before you go to the new address. The forwarding pages are in `hosting/legacy-redirect/` and are deployed separately.
+
 Different site origins have separate browser storage. Keep backups somewhere private; do not commit personal backups, applications, confidential employer data or evidence files to this public repository. An evidence link opens its destination; its access permissions depend on that service.
 
 External learning links have their own account requirements and terms. Free training achievements are distinct from paid professional certification. Government recruitment or exam fees can exist; verify the original notice and use the app's ₹0 filter when needed.
