@@ -25,12 +25,20 @@ function setup(saved=null){
   vm.runInContext(fs.readFileSync(directory+'career-explorer.js','utf8'),context);
   vm.runInContext(fs.readFileSync(directory+'credentials.js','utf8'),context);
   vm.runInContext(fs.readFileSync(directory+'credential-directory.js','utf8'),context);
+  for (const file of ['roadmap-core.js', 'roadmap-excel.js', 'roadmap-sql.js', 'roadmap.js']) {
+    vm.runInContext(fs.readFileSync(directory + file, 'utf8'), context);
+  }
   vm.runInContext(fs.readFileSync(directory+'app.js','utf8'),context);
   const run=code=>vm.runInContext(code,context);
   function form(data,checks={}){const controls=Object.fromEntries(Object.keys(data).map(k=>[k,{value:String(data[k]??''),focus(){}}]));Object.entries(checks).forEach(([k,v])=>controls[k]={checked:v,focus(){}});const f={data,elements:controls,checkValidity(){return true},reportValidity(){return true}};elements.set('#record-form',f);context.testForm=f;return f}
   return{context,run,element,listeners,storage,form};
 }
 const r=setup(),{run,form,element,listeners}=r;
+check(run("roadmapSelection('#roadmap/sql/2').index === 1"), 'A shared roadmap link opens the requested SQL lesson');
+check(run("roadmapSelection('#roadmap/excel/9999').index === 0"), 'An unavailable lesson number falls back to the first lesson');
+check(run("roadmapSelection('#roadmap/unknown').stage.id === 'foundations'"), 'An unknown stage falls back to foundations');
+check(run("roadmapSearchItems().some(item => item.keywords.toUpperCase().includes('SUMIFS') && item.route.startsWith('roadmap/excel/'))"), 'Excel formulas are indexed by the workspace search');
+check(run("roadmap().includes('practice/sales.sql') && roadmap().includes('practice/sales.csv')"), 'Practice files are available from the roadmap');
 for(const name of ['dashboard','learning','resources','dataSources','projects','opportunities','applications','evidence','roles','templates','searchPage']){
   const html=run(name+'()');check(typeof html==='string'&&html.length>100,name+' renders empty state');
 }

@@ -13,6 +13,7 @@ An independent analysis of 96,203 delivered Olist orders compares late-delivery 
 ## What's included
 
 - 18 guided Excel, SQL and Power BI practice steps with saved completion and self assessment.
+- A [detailed beginner roadmap](https://subhatitm.github.io/Data-Analytics-Projects/#roadmap) with worked examples, exercises, answer checks and downloadable practice data. Each lesson has a shareable link.
 - A searchable directory of provider-issued free certificates, badges and assessed credentials, with topic, provider and award-type filters and an earned credential shelf.
 - Three suggested independent projects plus custom project briefs, deliverables, status and evidence links.
 - Official opportunity sources and user-added leads with source, eligibility, fee, deadline and verification checks.
