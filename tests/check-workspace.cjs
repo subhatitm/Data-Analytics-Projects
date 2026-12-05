@@ -25,8 +25,11 @@ function setup(saved=null){
   vm.runInContext(fs.readFileSync(directory+'career-explorer.js','utf8'),context);
   vm.runInContext(fs.readFileSync(directory+'credentials.js','utf8'),context);
   vm.runInContext(fs.readFileSync(directory+'credential-directory.js','utf8'),context);
-  for (const file of ['roadmap-core.js', 'roadmap-excel.js', 'roadmap-sql.js', 'roadmap.js']) {
+  for (const file of ['roadmap-core.js', 'roadmap-excel.js', 'roadmap-sql.js', 'roadmap-advanced.js',
+    'excel-function-index.js', 'vendor/formulajs/formula.min.js', 'live-excel.js', 'formula-library.js',
+    'live-sql.js', 'live-metrics.js', 'skill-tree.js', 'roadmap.js']) {
     vm.runInContext(fs.readFileSync(directory + file, 'utf8'), context);
+    if (file.endsWith('formula.min.js')) context.window.formulajs = context.formulajs;
   }
   vm.runInContext(fs.readFileSync(directory+'app.js','utf8'),context);
   const run=code=>vm.runInContext(code,context);
@@ -34,6 +37,13 @@ function setup(saved=null){
   return{context,run,element,listeners,storage,form};
 }
 const r=setup(),{run,form,element,listeners}=r;
+check(run("roadmap().includes('tree-forks') && roadmapStages.flatMap(stage=>stage.lessons).length === 33"),'The skill tree includes all lessons');
+check(run("formulaLibrary().includes('formula-query') && window.EXCEL_FUNCTION_INDEX.length === 534"),'The directory exposes the Microsoft function index');
+check(run("formulaLibrary('SUMIFS').includes('data-xl-formula')"),'A shared formula link opens an editable example');
+for (const [name, preset] of run('formulaPresets')) {
+  const result = run('excelPractice.evaluate('+JSON.stringify(preset.formula)+')');
+  check(result !== undefined, name + ' has a runnable example');
+}
 check(run("roadmapSelection('#roadmap/sql/2').index === 1"), 'A shared roadmap link opens the requested SQL lesson');
 check(run("roadmapSelection('#roadmap/excel/9999').index === 0"), 'An unavailable lesson number falls back to the first lesson');
 check(run("roadmapSelection('#roadmap/unknown').stage.id === 'foundations'"), 'An unknown stage falls back to foundations');

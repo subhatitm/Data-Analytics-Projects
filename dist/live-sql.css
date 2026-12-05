@@ -1,0 +1,14 @@
+.sql-lab { margin: 18px 0; padding: clamp(14px, 2vw, 22px); border: 1px solid var(--line); border-radius: 8px; background: var(--paper); min-width: 0; }
+.sql-lab h3 { margin-bottom: 5px; }
+.sql-lab-tools { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 8px; margin: 12px 0; }
+.sql-lab .field { min-width: 0; }
+.sql-lab .field select, .sql-lab-tools button { min-height: 44px; max-width: 100%; }
+.sql-lab-editor textarea { width: 100%; min-height: 120px; font: 14px/1.55 ui-monospace, Consolas, monospace; resize: vertical; }
+.sql-lab-schema { margin-top: 8px; }
+.sql-lab-schema summary { cursor: pointer; padding: 5px 0; color: var(--green); }
+.sql-lab-schema p { font-size: 13px; overflow-wrap: anywhere; }
+.sql-lab-status { font-weight: 650; overflow-wrap: anywhere; }
+.sql-lab-output { margin-top: 6px; overflow-x: auto; }
+.sql-lab-output th, .sql-lab-output td { white-space: pre-wrap; overflow-wrap: anywhere; min-width: 4em; font-variant-numeric: tabular-nums; }
+.sql-lab-null { font-style: italic; color: var(--muted); }
+@media (max-width: 480px) { .sql-lab-tools { grid-template-columns: minmax(0, 1fr); } .sql-lab-tools button { justify-self: start; } }

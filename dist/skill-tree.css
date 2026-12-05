@@ -1,0 +1,53 @@
+.skill-tree { --connector: var(--muted); padding: 28px clamp(12px,2.3vw,32px); background-color: var(--paper); background-image: radial-gradient(var(--line) .85px,transparent .85px); background-size: 16px 16px; border: 1px solid var(--line); border-radius: 12px; margin-bottom: 18px; }
+.tree-root { position:relative; max-width:450px; margin:auto; background:var(--sidebar); color:#f6f9ee; border-radius:10px; padding:20px 24px; }
+.tree-root h2 { margin:5px 0 7px; font-size:23px; }
+.tree-root p { color:#d3dbcc; margin:0 0 12px; }
+.tree-root .eyebrow { color:#d1e5a7; }
+.tree-root-links { display:grid; gap:4px; }
+.tree-root-links a { color:#e0ecbd; display:flex; align-items:center; gap:8px; padding:4px 0; font-weight:600; }
+.skill-tree a:hover, .formula-rows a:hover { text-decoration:underline; text-underline-offset:3px; }
+.tree-root-links svg, .tree-subject svg { width:14px; height:14px; flex-shrink:0; }
+.tree-root::after { content:""; position:absolute; left:50%; top:100%; border-left:2px solid var(--connector); height:20px; }
+.tree-forks { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin-top:20px; }
+.tree-track { position:relative; padding:20px 7px 0; min-width:0; }
+.tree-track::before { content:""; position:absolute; top:0; left:0; width:100%; border-top:2px solid var(--connector); }
+.tree-track:first-child::before { left:50%; width:50%; }
+.tree-track:last-child::before { width:50%; }
+.tree-track::after { content:""; position:absolute; top:0; left:50%; height:20px; border-left:2px solid var(--connector); }
+.tree-track-head { border:1px solid var(--line); border-top:3px solid var(--green); padding:14px; border-radius:7px; background:var(--bg); position:relative; }
+.tree-track-head h2 { font-size:17px; }
+.tree-track-head p { margin:4px 0 0; font-size:13px; }
+.tree-subjects { margin-left:10px; padding-left:12px; border-left:2px solid var(--connector); }
+.tree-subject { position:relative; background:var(--paper); margin:14px 0 0; padding:10px 11px; border:1px solid var(--line); border-radius:6px; }
+.tree-subject::before { content:""; position:absolute; left:-14px; width:13px; top:18px; border-top:2px solid var(--connector); }
+.tree-subject h3 { margin:0; font-size:14px; }
+.tree-subject h3 a { display:flex; align-items:center; justify-content:space-between; gap:5px; color:var(--green); }
+.tree-leaves { list-style:none; margin:7px 0 2px 3px; padding-left:10px; border-left:1px solid var(--line); }
+.tree-leaves li { position:relative; }
+.tree-leaves li::before { content:""; position:absolute; left:-10px; top:15px; width:7px; border-top:1px solid var(--connector); }
+.tree-leaves a { display:block; padding:5px 0; font-size:13px; line-height:1.45; }
+.tree-extra summary, .guide-files summary { cursor:pointer; font-weight:650; color:var(--green); padding:5px 0; }
+.tree-back { display:inline-flex; color:var(--green); font-weight:650; margin-bottom:12px; }
+.formula-tools { padding:18px; display:grid; gap:12px; grid-template-columns:2fr 1fr 1fr; }
+.formula-tools .field { min-width:0; }
+.formula-tools :is(select,input) { min-width:0; width:100%; min-height:44px; }
+.formula-results { margin-top:16px; padding:18px; }
+.formula-rows { list-style:none; padding:0; margin:10px 0; }
+.formula-rows li { display:grid; grid-template-columns:minmax(95px,1fr) minmax(110px,1fr) minmax(130px,1.2fr); align-items:center; gap:8px; border-top:1px solid var(--line); padding:9px 0; }
+.formula-rows li > :last-child { justify-self:end; }
+.formula-rows small { color:var(--muted); }
+.formula-page-controls { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+@media(max-width:960px) {
+  .tree-forks { grid-template-columns:1fr; margin:0 0 0 12px; border-left:2px solid var(--connector); }
+  .tree-root { max-width:none; }
+  .tree-root::after,.tree-track::after { display:none; }
+  .tree-track { padding:16px 0 0 15px; }
+  .tree-track::before,.tree-track:first-child::before,.tree-track:last-child::before { left:0; width:15px; top:34px; }
+}
+@media(max-width:600px) {
+  .formula-tools { grid-template-columns:1fr; }
+  .formula-rows li { grid-template-columns:minmax(0,1fr) auto; }
+  .formula-rows small { grid-column:1; }
+  .formula-rows li > :last-child { grid-column:2; grid-row:1 / span 2; }
+  .tree-root-links a,.tree-leaves a { padding-top:10px; padding-bottom:10px; }
+}

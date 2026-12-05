@@ -4,15 +4,15 @@ window.ROADMAP_SQL = {
   id: 'sql',
   title: 'SQL',
   goal: 'Use a database to find which region earned more, then check the result against Excel.',
-  intro: 'SQL lets you ask questions about tables. A query is a written question. Each row in our sales table is one order, and each column records one fact about it. These examples use SQLite. Keep the same practice tab open as you move through them.',
+  intro: 'SQL lets you ask questions about tables. A query is a written question. Each row in the sales table is one order, and each column records one fact about it. The live SQLite lab starts with four orders and recalculates as you edit a query.',
   lessons: [
     {
       title: 'Open your first table',
       explain: 'Start with a question you can answer by reading the rows yourself. Which product appears on each order? SELECT names the columns to show, and FROM names the table that holds them.',
       steps: [
-        'Download the SQL practice file and open it in a text editor. Open SQLite Fiddle using the link in this guide. Wait until its Run button appears.',
-        'Replace the text in the Fiddle input box with the whole file. Click Run. You should see 4 under orders_loaded. The sample stays available in this tab until the database session ends.',
-        'Use Clear Input, paste the example below, and click Run. Clear Input clears the query text and leaves the tables available. ORDER BY order_id puts the rows in order by their ID.'
+        'Find the Live SQL lab in this lesson. The sample query asks for two columns from sales. Read the first result row to find the product on order 101.',
+        'Change product to units in the SQL query box. Pause for a moment. The second result column now shows how many items each order contains.',
+        'Choose Reset query to get back to the original example. ORDER BY order_id puts the rows in order by their ID. To practise separately, download the SQLite setup, paste its contents into SQLite Fiddle and choose Run.'
       ],
       examples: [{
         label: 'List the four orders',

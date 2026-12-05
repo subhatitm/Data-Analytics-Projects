@@ -2,15 +2,15 @@ window.ROADMAP_EXCEL = {
   id: 'excel',
   title: 'Excel',
   goal: 'Turn four sales orders into a checked revenue report and explain which region earned more.',
-  intro: 'Open the sample CSV in Excel and name the sheet Sales. Save a copy as an Excel workbook (.xlsx) so you can keep formulas and extra sheets. Work through the lessons in order. Use empty cells to the right of column G for your experiments. Examples use English function names and commas between inputs. Some regional settings use a semicolon between inputs.',
+  intro: 'Try each formula in the live worksheet below. To follow along in Excel, download the practice workbook and open the Sales sheet. Use an empty cell to the right of column G for your experiments. The browser uses English function names and commas between inputs.',
   lessons: [
     {
       title: 'Read a sheet and calculate your first sale',
       explain: 'A row runs across the sheet. Each sample row below the headers describes one order. A column runs down the sheet and holds one kind of information. D2 means column D, row 2. A formula starts with an equals sign.',
       steps: [
-        'Check that the six headings occupy A1 through F1 and each order has its own row. If everything appears in column A, import the CSV using a comma as the delimiter.',
-        'Select D2 to see the units sold, then select E2 to see the price per unit. Enter revenue in G1. In G2 multiply the two values with the * symbol and press Enter.',
-        'Select G2 and drag the small square at its bottom-right corner down to G5. Excel changes the row numbers as it copies. Format E2 through E5 and G2 through G5 as currency.'
+        'Open “Edit the Sales worksheet” in the lab. Read across row 2. Order 101 has two units in D2 and a price of 5 in E2.',
+        'Read =D2*E2 in the formula box. The star means multiply, so the sale earns 10 dollars. Change the units in D2 to 3 and watch the result change to 15.',
+        'Reset the example data. Change the formula to =D4*E4 to look at order 103. In the downloadable workbook, column G already repeats this calculation for each order.'
       ],
       examples: [
         {label: 'Revenue for order 101 in G2', code: '=D2*E2', result: '$10.00, because two units sold for $5 each.'},

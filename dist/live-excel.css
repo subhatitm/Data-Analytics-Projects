@@ -1,0 +1,38 @@
+.xl-lab {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: clamp(14px, 2vw, 22px);
+  min-width: 0;
+  margin: 18px 0;
+  background: var(--paper);
+}
+.xl-lab h3 { margin: 0 0 8px; }
+.xl-lab > p, .xl-sheet p { margin: 0 0 12px; }
+.xl-lab .field { display: grid; gap: 5px; margin-top: 12px; min-width: 0; }
+.xl-lab input, .xl-lab select {
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  color: var(--text);
+  background: var(--paper);
+  min-width: 0;
+  width: 100%;
+  min-height: 42px;
+  box-sizing: border-box;
+  padding: 6px 8px;
+  font: inherit;
+}
+.xl-lab .xl-expression, .xl-result-values { font-family: ui-monospace, Consolas, monospace; }
+.xl-sheet summary { cursor: pointer; color: var(--green); font-weight: 650; padding: 8px 0; }
+.xl-scroll { overflow: auto; max-width: 100%; margin: 8px 0; }
+.xl-scroll table { border-collapse: collapse; margin: 0; width: 100%; min-width: 665px; }
+.xl-scroll caption { text-align: left; padding-bottom: 6px; font-weight: 650; }
+.xl-scroll th, .xl-scroll td { text-align: left; border: 1px solid var(--line); padding: 3px 5px; }
+.xl-scroll thead th { font-size: 12px; white-space: nowrap; }
+.xl-scroll thead b { color: var(--green); }
+.xl-scroll input { min-height: 34px; border-radius: 3px; font-size: 13px; }
+.xl-output { display: grid; gap: 6px; background: var(--bg); border-left: 3px solid var(--green); padding: 12px; margin-top: 12px; }
+.xl-output output { display: block; overflow: auto; }
+.xl-result-values { font-variant-numeric: tabular-nums; }
+.xl-result-values > div { display: flex; gap: 14px; }
+.xl-result-values span, .xl-error { overflow-wrap: anywhere; white-space: pre-wrap; }
+.xl-error { font-weight: 600; }
